@@ -3,9 +3,9 @@ import { type Routes, provideRouter } from "@angular/router";
 import { HomeComponent } from "./home/home.component";
 
 const routes: Routes = [
-  { path: "", redirectTo: "oblique-breadcrumb", pathMatch: "full" },
+  { path: "", redirectTo: "breadcrumb", pathMatch: "full" },
   {
-    path: "oblique-breadcrumb",
+    path: "breadcrumb",
     component: HomeComponent,
     children: [
       {
