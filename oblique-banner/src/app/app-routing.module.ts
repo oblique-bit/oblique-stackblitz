@@ -3,8 +3,8 @@ import { type Routes, provideRouter } from "@angular/router";
 import { HomeComponent } from "./home/home.component";
 
 const routes: Routes = [
-  { path: "", redirectTo: "oblique-banner", pathMatch: "full" },
-  { path: "oblique-banner", component: HomeComponent },
+  { path: "", redirectTo: "banner", pathMatch: "full" },
+  { path: "banner", component: HomeComponent },
 ] as const;
 
 @NgModule({

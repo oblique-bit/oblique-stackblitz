@@ -48,6 +48,6 @@ registerLocaleData(localeENCH);
 export class AppModule {
   constructor() {
     const masterLayoutConfig = inject(ObMasterLayoutConfig);
-    masterLayoutConfig.homePageRoute = "/oblique-banner";
+    masterLayoutConfig.homePageRoute = "/banner";
   }
 }
