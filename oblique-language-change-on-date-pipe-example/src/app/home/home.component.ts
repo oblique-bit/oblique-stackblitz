@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   inject,
@@ -11,7 +10,6 @@ import { TranslateService } from "@ngx-translate/core";
   selector: "app-home",
   standalone: false,
   templateUrl: "./home.component.html",
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class HomeComponent {
   now = Date.now();
