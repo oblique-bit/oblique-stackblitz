@@ -59,6 +59,6 @@ registerLocaleData(localeENCH);
 export class AppModule {
   constructor() {
     const masterLayoutConfig = inject(ObMasterLayoutConfig);
-    masterLayoutConfig.homePageRoute = "/oblique-date-component";
+    masterLayoutConfig.homePageRoute = "/date-component";
   }
 }
