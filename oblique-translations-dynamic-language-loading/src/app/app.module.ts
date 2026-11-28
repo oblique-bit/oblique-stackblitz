@@ -6,7 +6,6 @@ import {
 } from "@angular/common/http";
 import localeDECH from "@angular/common/locales/de-CH";
 import localeENCH from "@angular/common/locales/en-CH";
-import localeES from "@angular/common/locales/es";
 import localeFRCH from "@angular/common/locales/fr-CH";
 import localeITCH from "@angular/common/locales/it-CH";
 import {NgModule} from "@angular/core";
@@ -20,7 +19,6 @@ import {TranslatePipe} from '@ngx-translate/core';
 
 registerLocaleData(localeDECH);
 registerLocaleData(localeENCH);
-registerLocaleData(localeES);
 registerLocaleData(localeFRCH);
 registerLocaleData(localeITCH);
 

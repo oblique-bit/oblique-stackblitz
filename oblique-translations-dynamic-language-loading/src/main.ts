@@ -12,7 +12,7 @@ interface DynamicLocales {
 
 const loadLocalesFromBackend = (): Observable<DynamicLocales> =>
   of({
-    locales: ["de-CH", "en-CH", "es", "fr-CH", "it-CH"],
+    locales: ["de-CH", "en-CH", "fr-CH", "it-CH"],
     defaultLanguage: "de",
     disabled: false,
   // eslint-disable-next-line @typescript-eslint/no-magic-numbers
