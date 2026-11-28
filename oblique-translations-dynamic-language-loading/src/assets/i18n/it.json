@@ -2,14 +2,5 @@
   "header.title": "Oblique esempio di caricamento dinamico delle traduzioni",
   "footer.copyright": "© 2024 Ufficio federale dell’informatica e della telecomunicazione UFIT",
   "accessibility-statement.address": "Ufficio federale dell’informatica e della telecomunicazione UFIT<br>Meielen Campus<br>Eichenweg 3<br>CH-3003 Bern",
-  "additional.translation": "Traduzione aggiuntiva",
-  "i18n.common.action": "Azione",
-  "i18n.oblique.occurrences": "Numero di notifiche: {{occurrences}}",
-  "i18n.oblique.file-upload.error.failed": "The following files could not be uploaded: {{ failedFiles }}",
-  "i18n.oblique.file-upload.error.size": "La dimensione massima di file è {{ maxSize }} MB. I seguenti file sono ignorati: {{ ignoredFiles }}.",
-  "i18n.oblique.service-navigation.applications.image.online.alt": "Icona dell'applicazione {{name}}",
-  "i18n.oblique.service-navigation.message.tooltip.text": "Cliccare per raggiungere la tua casella di posta ({{count}} {{messagePluralizationKey}})",
-  "i18n.oblique.service-navigation.message.tooltip.singular": "nuova notifica",
-  "i18n.oblique.service-navigation.message.tooltip.plural": "nuove notifiche",
-  "i18n.oblique.service-navigation.message.tooltip.count.zero": "nessun"
+  "additional.translation": "Traduzione aggiuntiva"
 }
