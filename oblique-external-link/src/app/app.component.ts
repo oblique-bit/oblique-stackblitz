@@ -8,6 +8,6 @@ import type { ObINavigationLink } from "@oblique/oblique";
 })
 export class AppComponent {
   topNavigation: ObINavigationLink[] = [
-    { url: "oblique-external-link", label: "Home" },
+    { url: "external-link", label: "External link" },
   ] as const;
 }

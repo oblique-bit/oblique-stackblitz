@@ -1,19 +1,31 @@
-Default
-<ul>
-  <li><a href="http://www.google.ch">Default external Link</a></li>
-  <li><a routerLink="/">Default internal Link</a></li>
-</ul>
+<h1>External link</h1>
 
-Other options
-<ul>
-  <li>
-    <a href="http://www.google.ch" [isExternalLink]="false"
-      >External link shown as internal</a
-    >
-  </li>
-  <li>
-    <a href="http://www.google.ch" icon="right"
-      >External link with custom icon position</a
-    >
-  </li>
-</ul>
+<p>
+  <code>ObExternalLinkModule</code> detects every <code>&lt;a&gt;</code> element
+  pointing to another origin and renders it as external: the link receives an
+  icon and a screen-reader-only note, and opens in a new tab with
+  <code>rel="noopener noreferrer"</code>. Links to the application itself are
+  left untouched, and no attribute is needed.
+</p>
+
+<h2>Default</h2>
+
+<p>
+    Internal links don't display any icon and open in the same tab: <a routerLink="/">Internal link</a>.
+</p>
+<p>
+    External links display a icon before the text and open in a new tab: <a href="http://www.google.ch">External link</a>.
+</p>
+
+<h2>Options</h2>
+<p>
+    Internal links can be forced into external ones with <code>[isExternalLink]="true"</code>: <a routerLink="/" [isExternalLink]="true">Internal link behaving as external</a>.
+</p>
+<p>
+    External links can be forced into internal ones with <code>[isExternalLink]="false"</code>: <a href="http://www.google.ch" [isExternalLink]="false">External link behaving internal</a>.
+</p>
+<p>
+  External links can display the icon after the text with <code>icon="right"</code>: <a href="http://www.google.ch" icon="right">External link with the icon on the right</a>.
+</p>
+
+
