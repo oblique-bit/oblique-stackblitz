@@ -1,49 +1,25 @@
-import { Component, type OnInit } from "@angular/core";
+import { Component,  inject, signal } from "@angular/core";
+import { NavigationEnd, Router } from "@angular/router";
 import { ObNavTreeItemModel } from "@oblique/oblique";
+import { tree } from "./tree";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { filter, map } from "rxjs";
 
 @Component({
   selector: "app-home",
   standalone: false,
   templateUrl: "./home.component.html",
+  styleUrl: "./home.component.scss",
 })
-export class HomeComponent implements OnInit {
-  public items: ObNavTreeItemModel[] = [];
-  private readonly tree = {
-    label: "Navigation Tree",
-    items: [
-      {
-        id: "tree-item-1",
-        label: "Tree item 1",
-      },
-      {
-        id: "tree-item-2",
-        label: "New to Oblique? Sign up!",
-        labelParams: { title: "Oblique" },
-        items: [
-          {
-            id: "tree-item-2-1",
-            label: "Tree item 2.1",
-          },
-          {
-            id: "tree-item-2-2",
-            label: "Tree item 2.2",
-            items: [
-              {
-                id: "tree-item-2-2-alpha",
-                label: "Tree item 2.2#alpha",
-              },
-              {
-                id: "tree-item-2-2-beta",
-                label: "Tree item 2.2#beta",
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  };
+export class HomeComponent {
+  protected readonly items = signal(
+    tree.items.map((item) => new ObNavTreeItemModel(item)),
+  ).asReadonly();
 
-  ngOnInit(): void {
-    this.items = this.tree.items.map((item) => new ObNavTreeItemModel(item));
-  }
+  protected readonly isRoot = toSignal(
+    inject(Router).events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects === "/oblique-nav-tree-default"),
+    ),
+  );
 }
