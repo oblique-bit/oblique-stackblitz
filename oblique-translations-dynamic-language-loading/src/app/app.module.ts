@@ -8,9 +8,9 @@ import localeDECH from "@angular/common/locales/de-CH";
 import localeENCH from "@angular/common/locales/en-CH";
 import localeFRCH from "@angular/common/locales/fr-CH";
 import localeITCH from "@angular/common/locales/it-CH";
-import {NgModule} from "@angular/core";
+import { NgModule, inject } from "@angular/core";
 import {BrowserModule} from "@angular/platform-browser";
-import {ObMasterLayoutModule} from "@oblique/oblique";
+import { ObMasterLayoutConfig, ObMasterLayoutModule } from "@oblique/oblique";
 
 import {AppRoutingModule} from "./app-routing.module";
 import {AppComponent} from "./app.component";
@@ -27,10 +27,15 @@ registerLocaleData(localeITCH);
     BrowserModule,
     AppRoutingModule,
     ObMasterLayoutModule,
-    TranslatePipe
+    TranslatePipe,
   ],
   declarations: [AppComponent, TranslationsComponent],
   providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule {}
+export class AppModule {
+  constructor() {
+    const masterLayoutConfig = inject(ObMasterLayoutConfig);
+    masterLayoutConfig.homePageRoute = "/translations-dynamic-language-loading";
+  }
+}

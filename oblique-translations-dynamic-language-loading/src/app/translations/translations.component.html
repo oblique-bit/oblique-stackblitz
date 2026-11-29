@@ -1,11 +1,12 @@
-<section class="example">
-    <h1 lang="en">Dynamic language loading</h1>
-    <p lang="en">
-        Start with one static fallback language, then replace it during app initialization with the locales returned by
-        the backend.
-    </p>
+<h1>Dynamic language loading</h1>
+<p>
+    The locale configuration is not known when the application is built. It is fetched from the backend, simulated
+    in this example with a 300ms delay, and then passed to <code>provideObliqueConfiguration</code>. This effectively
+    delay the application's bootstrapping until the locale configuration is loaded.
+</p>
+<p>
+    The explanations are intentionally left in English to keep the example simple, only the following paragraph is
+    translated into the language selected in the top right corner:
+</p>
 
-    <p><strong  lang="en">Loaded translation:</strong><span [lang]="currentLang"> {{ 'additional.translation' | translate }}</span></p>
-
-    <p lang="en"><strong>How to test:</strong> use the language switch in the master-layout header to change language.</p>
-</section>
+<p> {{ 'additional.translation' | translate }}</p>

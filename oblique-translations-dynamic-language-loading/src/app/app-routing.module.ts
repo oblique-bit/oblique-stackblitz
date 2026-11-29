@@ -3,8 +3,15 @@ import { type Routes, provideRouter } from "@angular/router";
 import { TranslationsComponent } from "./translations/translations.component";
 
 const routes: Routes = [
-  { path: "", redirectTo: "home", pathMatch: "full" },
-  { path: "home", component: TranslationsComponent },
+  {
+    path: "",
+    redirectTo: "translations-dynamic-language-loading",
+    pathMatch: "full",
+  },
+  {
+    path: "translations-dynamic-language-loading",
+    component: TranslationsComponent,
+  },
 ] as const;
 
 @NgModule({

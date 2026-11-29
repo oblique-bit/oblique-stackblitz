@@ -10,13 +10,13 @@ interface DynamicLocales {
   disabled: boolean;
 }
 
+const loadingDelay = 300;
 const loadLocalesFromBackend = (): Observable<DynamicLocales> =>
   of({
-    locales: ["de-CH", "en-CH", "fr-CH", "it-CH"],
-    defaultLanguage: "de",
+    locales: ["de-CH", "fr-CH", "it-CH", "en-CH"],
+    defaultLanguage: "en",
     disabled: false,
-  // eslint-disable-next-line @typescript-eslint/no-magic-numbers
-  }).pipe(delay(300));
+  }).pipe(delay(loadingDelay));
 
 firstValueFrom(loadLocalesFromBackend())
   .then(async (locales) =>
