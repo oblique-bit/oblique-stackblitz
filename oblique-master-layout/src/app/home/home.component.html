@@ -1,1 +1,41 @@
-<p>Home</p>
+<h1>Master layout</h1>
+
+<p>
+  <code>ObMasterLayoutModule</code> provides the application shell: the header
+  with the logo, the title and the main navigation, the footer, and the area the
+  pages are rendered in. The title and the footer are projected with
+  <code>obHeaderTitle</code> and <code>obFooterInfo</code>, the navigation is
+  configured with the <code>navigation</code> input.
+</p>
+
+<h2>Navigation</h2>
+
+<p>
+  The three entries above show how a navigation is declared with
+  <code>ObINavigationLink</code>:
+</p>
+
+<ul>
+  <li>
+    <strong>Master layout</strong> is a plain link and is highlighted while this
+    page is displayed.
+  </li>
+  <li>
+    <strong>With sub nav</strong> has a <code>children</code> array. An entry
+    with children is rendered as a button that opens a menu instead of
+    navigating; <a routerLink="/menu/sub1">Sub page</a> is the entry it
+    contains.
+  </li>
+  <li>
+    <strong>Removable item</strong> is declared with
+    <code>removable: true</code>. Its remove button deletes it from the
+    navigation until the page is reloaded.
+  </li>
+</ul>
+
+<h2>Home page route</h2>
+
+<p>
+  Clicking the logo returns here: <code>homePageRoute</code> is set to
+  <code>/oblique-master-layout</code> in <code>AppModule</code>.
+</p>

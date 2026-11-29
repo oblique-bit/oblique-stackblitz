@@ -17,6 +17,7 @@ import {
 } from "@angular/common/http";
 import { HomeComponent } from "./home/home.component";
 import { SubPageComponent } from "./sub-page/sub-page.component";
+import { RemovableComponent } from "./removable/removable.component";
 import { TranslatePipe } from "@ngx-translate/core";
 
 registerLocaleData(localeENCH);
@@ -28,7 +29,12 @@ registerLocaleData(localeENCH);
     ObMasterLayoutModule,
     TranslatePipe,
   ],
-  declarations: [AppComponent, HomeComponent, SubPageComponent],
+  declarations: [
+    AppComponent,
+    HomeComponent,
+    SubPageComponent,
+    RemovableComponent,
+  ],
   providers: [
     provideObliqueConfiguration({
       accessibilityStatement: {
@@ -48,6 +54,6 @@ registerLocaleData(localeENCH);
 export class AppModule {
   constructor() {
     const masterLayoutConfig = inject(ObMasterLayoutConfig);
-    masterLayoutConfig.homePageRoute = "/oblique-master-layout";
+    masterLayoutConfig.homePageRoute = "/master-layout";
   }
 }

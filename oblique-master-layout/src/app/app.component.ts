@@ -8,7 +8,7 @@ import type { ObINavigationLink } from "@oblique/oblique";
 })
 export class AppComponent {
   topNavigation: ObINavigationLink[] = [
-    { url: "oblique-master-layout", label: "Home" },
+    { url: "master-layout", label: "Master layout" },
     {
       children: [
         {
@@ -21,7 +21,7 @@ export class AppComponent {
     },
     {
       label: "Removable item",
-      url: "menu",
+      url: "removable",
       removable: true,
       id: "removable-item",
     },
