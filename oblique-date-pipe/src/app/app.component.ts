@@ -8,6 +8,6 @@ import type { ObINavigationLink } from "@oblique/oblique";
 })
 export class AppComponent {
   topNavigation: ObINavigationLink[] = [
-    { url: "oblique-language-change-on-date-pipe-example", label: "nav.home" },
+    { url: "date-pipe", label: "nav.home" },
   ] as const;
 }

@@ -1,5 +1,5 @@
 {
-  "name": "oblique-language-change-on-date-pipe-example",
+  "name": "oblique-date-pipe",
   "private": true,
   "scripts": {
     "start": "ng serve",

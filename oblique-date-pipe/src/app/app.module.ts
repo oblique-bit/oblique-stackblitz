@@ -62,6 +62,6 @@ export class AppModule {
   constructor() {
     const masterLayoutConfig = inject(ObMasterLayoutConfig);
     masterLayoutConfig.homePageRoute =
-      "/oblique-language-change-on-date-pipe-example";
+      "/date-pipe";
   }
 }
