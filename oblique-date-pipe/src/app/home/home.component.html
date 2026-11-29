@@ -1,10 +1,81 @@
-<p>Change the language in the top right corner to see the date format change.</p>
+<h1>Date pipe</h1>
+<p>
+    This example shows <code>ObDatePipe</code>, which formats a date or a time according to the given <code>format</code>
+    and <code>timeFormat</code> inputs. The result follows locale preferences expressed by the language
+    selected in the top right corner but always renders the day before the month (except for <code>isoDate</code>). The
+    explanations are intentionally left in English to keep the example simple and let you focus on the real purpose: the date
+    formats.
+</p>
 
-<h3>Now from date object:</h3>
-<p>{{ now | obDate: 'longDate' }}</p>
+<section>
+    <h2>Formats</h2>
+    <p>Below is the complete collection of supported date and time formats, using <code>{{isoDate()}}</code> as input. The
+        date input is given in UTC, but the component always renders in <code>Europe/Zurich</code>.</p>
 
-<h3>Now from date object with time:</h3>
-<p>{{ now | obDate: 'longDate' : 'mediumTime' }}</p>
+    <table class="ob-table">
+        <thead>
+        <tr>
+            <th>Date format</th>
+            <th [attr.colspan]="timeFormats().length + 1">Time formats</th>
+        </tr>
+        <tr>
+            <td></td>
+            <th>None</th>
+            @for (timeFormat of timeFormats(); track timeFormat) {
+                <th><code>{{timeFormat}}</code></th>
+            }
+        </tr>
+        </thead>
+        <tbody>
+            @for (dateFormat of dateFormats(); track dateFormat) {
+                <tr>
+                    <th><code>{{dateFormat}}</code></th>
+                    <td>{{isoDate() | obDate : dateFormat}}</td>
+                    @for (timeFormat of timeFormats(); track timeFormat) {
+                        <td>{{isoDate() | obDate : dateFormat:timeFormat}}</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+<section>
+    <h2>Accepted date input</h2>
 
-<h3>From date string:</h3>
-<p>{{ '22-02-2022' | obDate: 'longDate' }}</p>
+    <p>
+        The <code>date</code> input accepts an ISO or Swiss date string, a <code>Date</code> object, or a timestamp. All
+        examples below use the <code>longDate</code> format.
+    </p>
+
+    <table class="ob-table">
+        <thead>
+        <tr>
+            <th scope="col">Input</th>
+            <th scope="col">Value</th>
+            <th scope="col">Result</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <th>ISO date</th>
+            <td><code>{{isoDate()}}</code></td>
+            <td>{{isoDate() | obDate:'longDate'}}</td>
+        </tr>
+        <tr>
+            <th>Swiss date</th>
+            <td><code>{{swissDate()}}</code></td>
+            <td>{{swissDate() | obDate:'longDate'}}</td>
+        </tr>
+        <tr>
+            <th><code>Date</code> object</th>
+            <td><code>new Date('{{isoDate()}}')</code></td>
+            <td>{{dateObject() | obDate:'longDate'}}</td>
+        </tr>
+        <tr>
+            <th>Timestamp</th>
+            <td><code>{{timestamp()}}</code></td>
+            <td>{{timestamp() | obDate:'longDate'}}</td>
+        </tr>
+        </tbody>
+    </table>
+</section>
