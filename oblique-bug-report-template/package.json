@@ -1,5 +1,5 @@
 {
-  "name": "oblique-bug-report-template-new",
+  "name": "oblique-bug-report-template",
   "private": true,
   "scripts": {
     "start": "ng serve",

@@ -8,7 +8,7 @@ import type { ObINavigationLink } from "@oblique/oblique";
 })
 export class AppComponent {
   topNavigation: ObINavigationLink[] = [
-    { url: "oblique-bug-report-template-new", label: "Home" },
+    { url: "bug-report-template", label: "Home" },
     {
       children: [
         {

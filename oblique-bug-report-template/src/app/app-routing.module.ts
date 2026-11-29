@@ -6,10 +6,10 @@ import { SubPageComponent } from "./sub-page/sub-page.component";
 const routes: Routes = [
   {
     path: "",
-    redirectTo: "oblique-bug-report-template-new",
+    redirectTo: "oblique-bug-report-template",
     pathMatch: "full",
   },
-  { path: "oblique-bug-report-template-new", component: HomeComponent },
+  { path: "oblique-bug-report-template", component: HomeComponent },
   { path: "menu/sub1", component: SubPageComponent },
 ] as const;
 
