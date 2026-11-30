@@ -1,5 +1,5 @@
 {
-  "name": "oblique-translations",
+  "name": "oblique-translations-additional-languages",
   "private": true,
   "scripts": {
     "start": "ng serve",
