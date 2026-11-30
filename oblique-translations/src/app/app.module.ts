@@ -43,19 +43,17 @@ registerLocaleData(localeITCH);
         createdOn: new Date("2025-09-26"),
         conformity: "none",
         applicationName: "Oblique Translations example",
-        applicationOperator:
-          "Federal Office of Information Technology, Systems and Telecommunication FOITT<br>Meielen Campus<br>Eichenweg 3<br>CH-3003 Bern",
+        applicationOperator: "accessibility-statement.address",
         contact: [{ email: "oblique@bit.admin.ch" }],
       },
       translate: {
         locales: {
-          locales: ["de-CH", "en-CH", "es", "fr-CH", "it-CH"],
-          disabled: false,
-          defaultLanguage: "de",
+          locales: ["de-CH", "fr-CH", "it-CH", "en-CH", "es"],
+          defaultLanguage: "en",
         },
       },
     }),
-    { provide: LOCALE_ID, useValue: "de-CH" },
+    { provide: LOCALE_ID, useValue: "en-CH" },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
   ],
   bootstrap: [AppComponent]
