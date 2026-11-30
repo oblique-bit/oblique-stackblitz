@@ -1,1 +1,20 @@
-<ob-nav-tree [items]="items" [hasFilter]="true" />
+<h1>Nav tree (filter)</h1>
+<p>
+    Every item of an <code>ObNavTree</code> is a link, so clicking one always triggers a navigation, this means that
+    each item needs a route.
+</p>
+<p>
+    Rendering the target page next to the tree with a <code>router-outlet</code> keeps the tree visible and is therefore
+    recommended.
+</p>
+
+<div class="nav-tree-page">
+  <ob-nav-tree [items]="items()" [hasFilter]="true" />
+
+  <div class="target">
+    @if (isRoot()) {
+      <p>Select an item in the tree to display its page here.</p>
+    }
+    <router-outlet />
+  </div>
+</div>

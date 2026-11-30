@@ -1,5 +1,6 @@
 import { LOCALE_ID, NgModule, inject } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -17,6 +18,7 @@ import {
   withXhr,
 } from "@angular/common/http";
 import { HomeComponent } from "./home/home.component";
+import { TreeItemComponent } from "./tree-item/tree-item.component";
 import { TranslatePipe } from "@ngx-translate/core";
 
 registerLocaleData(localeENCH);
@@ -25,11 +27,12 @@ registerLocaleData(localeENCH);
   imports: [
     BrowserModule,
     AppRoutingModule,
+    RouterModule,
     ObNavTreeModule,
     ObMasterLayoutModule,
     TranslatePipe,
   ],
-  declarations: [AppComponent, HomeComponent],
+  declarations: [AppComponent, HomeComponent, TreeItemComponent],
   providers: [
     provideObliqueConfiguration({
       accessibilityStatement: {
@@ -49,6 +52,6 @@ registerLocaleData(localeENCH);
 export class AppModule {
   constructor() {
     const masterLayoutConfig = inject(ObMasterLayoutConfig);
-    masterLayoutConfig.homePageRoute = "/oblique-nav-tree-filter";
+    masterLayoutConfig.homePageRoute = "/nav-tree-filter";
   }
 }
