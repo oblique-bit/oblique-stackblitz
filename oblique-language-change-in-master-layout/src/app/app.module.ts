@@ -49,7 +49,7 @@ registerLocaleData(localeENCH);
     TranslateModule.forRoot(multiTranslateLoader()),
   ],
   providers: [
-    { provide: LOCALE_ID, useValue: 'de-CH' },
+    { provide: LOCALE_ID, useValue: "en-CH" },
     provideMomentDateAdapter(),
   ],
   bootstrap: [AppComponent],
@@ -58,9 +58,9 @@ export class AppModule {
   private readonly config = inject(ObMasterLayoutConfig);
 
   constructor() {
-    this.config.locale.locales = ['de-CH', 'en-CH'];
+    this.config.locale.locales = ["de-CH", "fr-CH", "it-CH", "en-CH"];
 
     const masterLayoutConfig = inject(ObMasterLayoutConfig);
     masterLayoutConfig.homePageRoute = "/datepicker-sample";
-  };
+  }
 }
