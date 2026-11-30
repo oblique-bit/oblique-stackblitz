@@ -1,10 +1,10 @@
-import { LOCALE_ID, NgModule } from "@angular/core";
-import { type Routes, provideRouter } from "@angular/router";
+import { LOCALE_ID, NgModule, inject } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 import { registerLocaleData } from "@angular/common";
 import localeENCH from "@angular/common/locales/en-CH";
 import { AppComponent } from "./app.component";
 import {
+  ObButtonModule,
   ObMasterLayoutConfig,
   ObMasterLayoutModule,
   ObOffCanvasModule,
@@ -17,16 +17,16 @@ import {
   withXhr,
 } from "@angular/common/http";
 import { TranslatePipe } from "@ngx-translate/core";
+import { AppRoutingModule } from "./app-routing.module";
+import { MatButton } from "@angular/material/button";
 
 registerLocaleData(localeENCH);
 
-const routes: Routes = [{ path: "", component: OffCanvasContainerComponent }] as const;
 
 @NgModule({
-  imports: [BrowserModule, ObMasterLayoutModule, ObOffCanvasModule, TranslatePipe],
+  imports: [BrowserModule, ObMasterLayoutModule, ObOffCanvasModule, TranslatePipe, AppRoutingModule, MatButton, ObButtonModule],
   declarations: [AppComponent, OffCanvasContainerComponent],
   providers: [
-    provideRouter(routes),
     provideObliqueConfiguration({
       accessibilityStatement: {
         createdOn: new Date("2025-09-26"),
@@ -43,7 +43,9 @@ const routes: Routes = [{ path: "", component: OffCanvasContainerComponent }] as
   bootstrap: [AppComponent]
 })
 export class AppModule {
-  constructor(config: ObMasterLayoutConfig) {
-    config.layout.hasOffCanvas = true;
+  constructor() {
+    const masterLayoutConfig = inject(ObMasterLayoutConfig);
+    masterLayoutConfig.layout.hasOffCanvas = true;
+    masterLayoutConfig.homePageRoute = 'off-canvas';
   }
 }
