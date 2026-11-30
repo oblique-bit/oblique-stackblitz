@@ -1,10 +1,10 @@
 import { NgModule } from "@angular/core";
 import { type Routes, provideRouter } from "@angular/router";
-import { TranslationsComponent } from "./translations/translations.component";
+import { Home } from "./home/home";
 
 const routes: Routes = [
   { path: "", redirectTo: "home", pathMatch: "full" },
-  { path: "home", component: TranslationsComponent },
+  { path: "home", component: Home },
 ] as const;
 
 @NgModule({

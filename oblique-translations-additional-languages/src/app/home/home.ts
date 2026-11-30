@@ -3,10 +3,10 @@ import {Component} from "@angular/core";
 @Component({
   selector: "app-translations",
   standalone: false,
-  templateUrl: "./translations.component.html",
-  styleUrl: "./translations.component.scss",
+  templateUrl: "./home.html",
+  styleUrl: "./home.scss",
 })
-export class TranslationsComponent {
+export class Home {
   readonly failedFiles: string = [
     {name: "Failed file name #1"},
     {name: "Failed file name #2"},

@@ -14,7 +14,7 @@ import localeFRCH from "@angular/common/locales/fr-CH";
 import localeITCH from "@angular/common/locales/it-CH";
 import localeENCH from "@angular/common/locales/en-CH";
 import localeES from "@angular/common/locales/es";
-import { TranslationsComponent } from "./translations/translations.component";
+import { Home } from "./home/home";
 import {
   provideHttpClient,
   withInterceptorsFromDi,
@@ -36,7 +36,7 @@ registerLocaleData(localeITCH);
     TranslatePipe,
     ObTranslateParamsModule,
   ],
-  declarations: [AppComponent, TranslationsComponent],
+  declarations: [AppComponent, Home],
   providers: [
     provideObliqueConfiguration({
       accessibilityStatement: {
