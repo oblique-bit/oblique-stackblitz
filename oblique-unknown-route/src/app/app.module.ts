@@ -51,6 +51,6 @@ registerLocaleData(localeENCH);
 export class AppModule {
   constructor() {
     const masterLayoutConfig = inject(ObMasterLayoutConfig);
-    masterLayoutConfig.homePageRoute = "/oblique-unknown-route-example";
+    masterLayoutConfig.homePageRoute = "/unknown-route";
   }
 }
