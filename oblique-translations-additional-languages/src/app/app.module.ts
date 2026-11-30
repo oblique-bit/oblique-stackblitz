@@ -1,9 +1,10 @@
-import { LOCALE_ID, NgModule } from "@angular/core";
+import { LOCALE_ID, NgModule, inject } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import {
+  ObMasterLayoutConfig,
   ObMasterLayoutModule,
   ObTranslateParamsModule,
   provideObliqueConfiguration,
@@ -35,6 +36,7 @@ registerLocaleData(localeITCH);
     ObMasterLayoutModule,
     TranslatePipe,
     ObTranslateParamsModule,
+    TranslatePipe,
   ],
   declarations: [AppComponent, Home],
   providers: [
@@ -48,15 +50,19 @@ registerLocaleData(localeITCH);
       },
       translate: {
         locales: {
-          locales: ["de-CH", "en-CH", "es", "fr-CH", "it-CH"],
-          disabled: false,
-          defaultLanguage: "de",
+          locales: ["de-CH", "fr-CH", "it-CH", "en-CH", "es"],
+          defaultLanguage: "en",
         },
       },
     }),
-    { provide: LOCALE_ID, useValue: "de-CH" },
+    { provide: LOCALE_ID, useValue: "en-CH" },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule {}
+export class AppModule {
+  constructor() {
+    const masterLayoutConfig = inject(ObMasterLayoutConfig);
+    masterLayoutConfig.homePageRoute = "/translations-additional-languages";
+  }
+}
