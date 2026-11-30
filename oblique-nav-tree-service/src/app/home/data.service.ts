@@ -13,7 +13,7 @@ export class DataService {
       },
       {
         id: "tree-item-2",
-        label: "New to Oblique? Sign up!",
+        label: "Tree item 2",
         labelParams: { title: "Oblique" },
         items: [
           {
@@ -27,10 +27,14 @@ export class DataService {
               {
                 id: "tree-item-2-2-alpha",
                 label: "Tree item 2.2#alpha",
+                path: "tree-item-2-2",
+                fragment: "alpha",
               },
               {
                 id: "tree-item-2-2-beta",
                 label: "Tree item 2.2#beta",
+                path: "tree-item-2-2",
+                fragment: "beta",
               },
             ],
           },
