@@ -1,5 +1,5 @@
 {
-  "name": "oblique-dynamic-language-loading",
+  "name": "oblique-translation-dynamic-language-loading",
   "private": true,
   "scripts": {
     "start": "ng serve",
