@@ -1,4 +1,4 @@
-import { LOCALE_ID, NgModule } from "@angular/core";
+import { LOCALE_ID, NgModule, inject } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 
 import { AppRoutingModule } from "./app-routing.module";
@@ -6,6 +6,7 @@ import { AppComponent } from "./app.component";
 import {
   ObAlertModule,
   ObButtonModule,
+  ObMasterLayoutConfig,
   ObMasterLayoutModule,
   ObUnsavedChangesModule,
   provideObliqueConfiguration,
@@ -59,4 +60,9 @@ registerLocaleData(localeENCH);
   ],
   bootstrap: [AppComponent],
 })
-export class AppModule {}
+export class AppModule {
+  constructor() {
+    const masterLayoutConfig = inject(ObMasterLayoutConfig);
+    masterLayoutConfig.homePageRoute = "/unsaved-changes";
+  }
+}

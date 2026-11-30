@@ -1,3 +1,15 @@
+<h1>Unsaved changes</h1>
+<p class="ob-list-title">
+    The unsaved changes guard helps prevent users from accidentally losing their work by leaving a page with
+    unsaved form changes. It prompts users for confirmation whenever they attempt to:
+</p>
+<ul>
+    <li>navigate away;</li>
+    <li>close the browser;</li>
+    <li>close the tab;</li>
+    <li>reload the page.</li>
+</ul>
+
 <ob-alert [type]="!form.dirty ? 'success' : 'warning'">
   {{
     !form.dirty
@@ -17,13 +29,5 @@
 
   <pre>{{ form.value | json }}</pre>
 
-  <button
-    type="button"
-    mat-button
-    obButton="primary"
-    [disabled]="form.pristine"
-    (click)="save(form)"
-  >
-    Save
-  </button>
+  <button type="button" mat-button obButton="primary" [disabled]="form.pristine" (click)="save(form)">Save</button>
 </form>
