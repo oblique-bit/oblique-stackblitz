@@ -1,6 +1,26 @@
+<h1>Nav tree (expand / collapse)</h1>
+
+<p>
+    Every item of an <code>ObNavTree</code> is a link, so clicking one always triggers a navigation, this means that
+    each item needs a route.
+</p>
+<p>
+    Rendering the target page next to the tree with a <code>router-outlet</code> keeps the tree visible and is therefore
+    recommended.
+</p>
+
 <div class="buttons">
-	<button type="button" mat-button obButton="primary" (click)="obNavTree.collapseAll()">Collapse all</button>
-	<button type="button" mat-button obButton="primary" (click)="obNavTree.expandAll()">Expand all</button>
+  <button type="button" mat-button obButton="primary" (click)="obNavTree.collapseAll()">Collapse all</button>
+  <button type="button" mat-button obButton="primary" (click)="obNavTree.expandAll()">Expand all</button>
 </div>
 
-<ob-nav-tree #obNavTree [items]="items" />
+<div class="nav-tree-page">
+  <ob-nav-tree #obNavTree [items]="items()" />
+
+  <div class="target">
+    @if (isRoot()) {
+      <p>Select an item in the tree to display its page here.</p>
+    }
+    <router-outlet />
+  </div>
+</div>

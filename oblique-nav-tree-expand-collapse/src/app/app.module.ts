@@ -1,5 +1,6 @@
 import { LOCALE_ID, NgModule, inject } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
+import { RouterModule } from "@angular/router";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -13,6 +14,7 @@ import {
 import { registerLocaleData } from "@angular/common";
 import localeENCH from "@angular/common/locales/en-CH";
 import { HomeComponent } from "./home/home.component";
+import { TreeItemComponent } from "./tree-item/tree-item.component";
 import { MatButtonModule } from "@angular/material/button";
 import {
   provideHttpClient,
@@ -27,13 +29,14 @@ registerLocaleData(localeENCH);
   imports: [
     BrowserModule,
     AppRoutingModule,
+    RouterModule,
     ObButtonModule,
     MatButtonModule,
     ObNavTreeModule,
     ObMasterLayoutModule,
     TranslatePipe,
   ],
-  declarations: [AppComponent, HomeComponent],
+  declarations: [AppComponent, HomeComponent, TreeItemComponent],
   providers: [
     provideObliqueConfiguration({
       accessibilityStatement: {
@@ -53,6 +56,6 @@ registerLocaleData(localeENCH);
 export class AppModule {
   constructor() {
     const masterLayoutConfig = inject(ObMasterLayoutConfig);
-    masterLayoutConfig.homePageRoute = "/oblique-nav-tree-expand-collapse";
+    masterLayoutConfig.homePageRoute = "/nav-tree-expand-collapse";
   }
 }

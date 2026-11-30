@@ -2,7 +2,24 @@
 	This file is used to enhance the appearance of one or more of the Oblique code examples.
 	It is NOT required in order to use any Oblique features.
 */
+@use "@oblique/oblique/styles/scss/core/variables";
+
 .buttons {
-	display: flex;
-	gap: 16px;
+  display: flex;
+  gap: variables.$ob-spacing-default;
+}
+
+.nav-tree-page {
+  display: flex;
+  gap: variables.$ob-spacing-default;
+  margin-top: variables.$ob-spacing-default;
+
+  ob-nav-tree {
+    flex: 0 0 250px;
+  }
+
+  .target {
+    flex: 1;
+    min-width: 0;
+  }
 }
