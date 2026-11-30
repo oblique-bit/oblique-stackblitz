@@ -13,27 +13,27 @@ import {registerLocaleData} from "@angular/common";
 import localeDECH from "@angular/common/locales/de-CH";
 import localeFRCH from "@angular/common/locales/fr-CH";
 import localeITCH from "@angular/common/locales/it-CH";
-import localeEN from "@angular/common/locales/en";
+import localeENCH from "@angular/common/locales/en-CH";
 import {
   provideHttpClient,
   withInterceptorsFromDi,
   withXhr,
 } from "@angular/common/http";
+import { TranslatePipe } from "@ngx-translate/core";
 import {HomeComponent} from "./home/home.component";
-
-
 
 registerLocaleData(localeDECH);
 registerLocaleData(localeFRCH);
 registerLocaleData(localeITCH);
-registerLocaleData(localeEN);
+registerLocaleData(localeENCH);
 
 @NgModule({
   imports: [
     BrowserModule,
     AppRoutingModule,
     ObMasterLayoutModule,
-    ObLanguageModule
+    ObLanguageModule,
+    TranslatePipe
   ],
   declarations: [AppComponent, HomeComponent],
   providers: [
@@ -48,13 +48,12 @@ registerLocaleData(localeEN);
       },
       translate: {
         locales: {
-          locales: ['de-CH', 'en-US'],
-          defaultLanguage: 'de',
-          disabled: false
-        }
-      }
+          locales: ["de-CH", "fr-CH", "it-CH", "en-CH"],
+          defaultLanguage: "en",
+        },
+      },
     }),
-    {provide: LOCALE_ID, useValue: "de-CH"},
+    {provide: LOCALE_ID, useValue: "en-CH"},
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
   ],
   bootstrap: [AppComponent]
