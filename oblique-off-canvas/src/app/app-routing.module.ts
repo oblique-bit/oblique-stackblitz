@@ -1,10 +1,10 @@
 import { NgModule } from "@angular/core";
 import { type Routes, provideRouter } from "@angular/router";
-import { OffCanvasContainerComponent } from "./off-canvas/off-canvas-container.component";
+import { HomeComponent } from "./home/home.component";
 
 const routes: Routes = [
   { path: "", redirectTo: "off-canvas", pathMatch: "full" },
-  { path: "off-canvas", component: OffCanvasContainerComponent, },
+  { path: "off-canvas", component: HomeComponent, },
 ] as const;
 
 @NgModule({

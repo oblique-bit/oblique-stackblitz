@@ -3,6 +3,6 @@ import { Component } from "@angular/core";
 @Component({
   selector: "app-off-canvas-container",
   standalone: false,
-  templateUrl: "./off-canvas-container.component.html",
+  templateUrl: "./home.component.html",
 })
-export class OffCanvasContainerComponent {}
+export class HomeComponent {}

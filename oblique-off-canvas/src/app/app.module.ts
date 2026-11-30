@@ -10,7 +10,7 @@ import {
   ObOffCanvasModule,
   provideObliqueConfiguration,
 } from "@oblique/oblique";
-import { OffCanvasContainerComponent } from "./off-canvas/off-canvas-container.component";
+import { HomeComponent } from "./home/home.component";
 import {
   provideHttpClient,
   withInterceptorsFromDi,
@@ -25,7 +25,7 @@ registerLocaleData(localeENCH);
 
 @NgModule({
   imports: [BrowserModule, ObMasterLayoutModule, ObOffCanvasModule, TranslatePipe, AppRoutingModule, MatButton, ObButtonModule],
-  declarations: [AppComponent, OffCanvasContainerComponent],
+  declarations: [AppComponent, HomeComponent],
   providers: [
     provideObliqueConfiguration({
       accessibilityStatement: {
