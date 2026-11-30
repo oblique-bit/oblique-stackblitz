@@ -10,11 +10,11 @@
     <li>reload the page.</li>
 </ul>
 
-<ob-alert [type]="!form.dirty ? 'success' : 'warning'">
+<ob-alert [type]="dirty() ? 'warning' : 'success'">
   {{
-    !form.dirty
-      ? 'Form does not contain unsaved changes'
-      : 'Form contains unsaved changes'
+    dirty()
+      ? "Form contains unsaved changes"
+      : "Form does not contain unsaved changes"
   }}
 </ob-alert>
 <form id="form1" obUnsavedChanges [formGroup]="form">
@@ -27,7 +27,7 @@
     <input matInput formControlName="field2" type="number" />
   </mat-form-field>
 
-  <pre>{{ form.value | json }}</pre>
+  <pre>{{ value() | json }}</pre>
 
-  <button type="button" mat-button obButton="primary" [disabled]="form.pristine" (click)="save(form)">Save</button>
+  <button type="button" mat-button obButton="primary" [disabled]="!dirty()" (click)="save(form)">Save</button>
 </form>

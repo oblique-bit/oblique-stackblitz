@@ -1,5 +1,12 @@
-import { Component, inject } from "@angular/core";
-import { UntypedFormBuilder, type UntypedFormGroup } from "@angular/forms";
+import { Component } from "@angular/core";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { FormControl, FormGroup } from "@angular/forms";
+import { map } from "rxjs";
+
+interface UnsavedChangesForm {
+  field1: FormControl<string | null>;
+  field2: FormControl<number | null>;
+}
 
 @Component({
   selector: "app-unsaved-changes",
@@ -7,15 +14,21 @@ import { UntypedFormBuilder, type UntypedFormGroup } from "@angular/forms";
   templateUrl: "./unsaved-changes.component.html",
 })
 export class UnsavedChangesComponent {
-  form: UntypedFormGroup;
+  protected readonly form = new FormGroup<UnsavedChangesForm>({
+    field1: new FormControl<string | null>(null),
+    field2: new FormControl<number | null>(null),
+  });
 
-  private readonly formBuilder = inject(UntypedFormBuilder);
+  protected readonly dirty = toSignal(
+    this.form.events.pipe(map(() => this.form.dirty)),
+    { initialValue: this.form.dirty },
+  );
 
-  constructor() {
-    this.form = this.formBuilder.group({ field1: null, field2: null });
-  }
+  protected readonly value = toSignal(this.form.valueChanges, {
+    initialValue: this.form.getRawValue(),
+  });
 
-  save(form: UntypedFormGroup): void {
+  protected save(form: FormGroup<UnsavedChangesForm>): void {
     form.reset();
   }
 }
