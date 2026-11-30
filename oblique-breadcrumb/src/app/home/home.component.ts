@@ -2,6 +2,6 @@ import { Component } from "@angular/core";
 @Component({
   selector: "app-breadcrumb-sample",
   standalone: false,
-  templateUrl: "./breadcrumb-sample.component.html",
+  templateUrl: "./home.component.html",
 })
-export class BreadcrumbSampleComponent {}
+export class HomeComponent {}

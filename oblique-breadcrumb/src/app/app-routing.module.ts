@@ -1,20 +1,20 @@
 import { NgModule } from "@angular/core";
 import { type Routes, provideRouter } from "@angular/router";
-import { BreadcrumbSampleComponent } from "./breadcrumb-sample/breadcrumb-sample.component";
+import { HomeComponent } from "./home/home.component";
 
 const routes: Routes = [
   { path: "", redirectTo: "oblique-breadcrumb", pathMatch: "full" },
   {
     path: "oblique-breadcrumb",
-    component: BreadcrumbSampleComponent,
+    component: HomeComponent,
     children: [
       {
         path: "some-page",
-        component: BreadcrumbSampleComponent,
+        component: HomeComponent,
         children: [
           {
             path: "some-sub-page",
-            component: BreadcrumbSampleComponent,
+            component: HomeComponent,
             data: { breadcrumb: "Sub-Page" },
           },
         ],
