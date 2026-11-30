@@ -1,4 +1,6 @@
 {
+  "footer.copyright": "© 2024 - {{currentYear}} Oficina Federal de Informática y Telecomunicación OFIT",
+  "accessibility-statement.address": "Oficina Federal de Informática y Telecomunicación OFIT<br>Meielen Campus<br>Eichenweg 3<br>CH-3003 Bern",
   "additional.translation": "Traducción adicional",
   "i18n.common.action": "Acción",
   "i18n.oblique.occurrences": "Número de notificaciones: {{occurrences}}",
