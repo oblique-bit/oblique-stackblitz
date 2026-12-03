@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import type { ObINavigationLink } from "@oblique/oblique";
 
 @Component({
@@ -26,4 +26,5 @@ export class AppComponent {
       id: "removable-item",
     },
   ] as const;
+  protected readonly copyrightOptions = signal({currentYear: new Date().getFullYear()});
 }

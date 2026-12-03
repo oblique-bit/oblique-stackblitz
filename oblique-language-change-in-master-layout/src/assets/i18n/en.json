@@ -1,3 +1,3 @@
 {
-  "footer.copyright": "© 2024 Federal Office of Information Technology, Systems and Telecommunication FOITT"
+  "footer.copyright": "© 2024 - {{currentYear}} Federal Office of Information Technology, Systems and Telecommunication FOITT"
 }
