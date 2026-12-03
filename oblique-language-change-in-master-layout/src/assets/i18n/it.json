@@ -1,3 +1,3 @@
 {
-  "footer.copyright": "© 2024 Ufficio federale dell’informatica e della telecomunicazione UFIT"
+  "footer.copyright": "© 2024 - {{currentYear}} Ufficio federale dell’informatica e della telecomunicazione UFIT"
 }

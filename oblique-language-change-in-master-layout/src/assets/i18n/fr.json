@@ -1,3 +1,3 @@
 {
-  "footer.copyright": "© 2024 Office fédéral de l'informatique et de la télécommunication OFIT"
+  "footer.copyright": "© 2024 - {{currentYear}} Office fédéral de l'informatique et de la télécommunication OFIT"
 }

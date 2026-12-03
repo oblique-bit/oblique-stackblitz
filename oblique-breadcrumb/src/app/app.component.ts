@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, signal } from "@angular/core";
 import type { ObINavigationLink } from "@oblique/oblique";
 
 @Component({
@@ -20,4 +20,5 @@ export class AppComponent {
       url: "oblique-breadcrumb/some-page",
     },
   ] as const;
+  protected readonly copyrightOptions = signal({currentYear: new Date().getFullYear()});
 }

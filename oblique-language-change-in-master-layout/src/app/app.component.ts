@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ObINavigationLink } from '@oblique/oblique';
 import { ObLanguageService } from '@oblique/oblique';
 import { DateAdapter } from '@angular/material/core';
@@ -11,6 +11,7 @@ export class AppComponent {
   protected topNavigation: ObINavigationLink[] = [
     { url: 'datepicker-sample', label: 'Datepicker' },
   ] as const;
+  protected readonly copyrightOptions = signal({currentYear: new Date().getFullYear()});
   constructor(
     adapter: DateAdapter<any>,
 		language: ObLanguageService) {
