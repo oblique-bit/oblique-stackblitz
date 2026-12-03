@@ -7,7 +7,7 @@ import type { ObINavigationLink } from "@oblique/oblique";
   templateUrl: "./app.component.html",
 })
 export class AppComponent {
-  topNavigation: ObINavigationLink[] = [
+  protected topNavigation: ObINavigationLink[] = [
     { url: "oblique-language-change-on-date-pipe-example", label: "Home" },
   ] as const;
 }

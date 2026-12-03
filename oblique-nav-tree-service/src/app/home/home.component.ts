@@ -12,7 +12,7 @@ import {DataService} from "./data.service";
   templateUrl: "./home.component.html",
 })
 export class HomeComponent {
-  items$: Observable<ObNavTreeItemModel[]>;
+  protected items$: Observable<ObNavTreeItemModel[]>;
   private readonly dataService = inject(DataService);
 
   constructor() {

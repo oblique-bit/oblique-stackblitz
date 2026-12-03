@@ -7,7 +7,7 @@ import type { ObINavigationLink } from "@oblique/oblique";
   templateUrl: "./app.component.html",
 })
 export class AppComponent {
-  topNavigation: ObINavigationLink[] = [
+  protected topNavigation: ObINavigationLink[] = [
     { url: "oblique-nav-tree-default", label: "Home" },
   ] as const;
 }

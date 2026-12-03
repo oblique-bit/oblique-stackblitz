@@ -7,14 +7,14 @@ import {Component} from "@angular/core";
   styleUrl: "./translations.component.scss",
 })
 export class TranslationsComponent {
-  readonly failedFiles: string = [
+  protected readonly failedFiles: string = [
     {name: "Failed file name #1"},
     {name: "Failed file name #2"},
     {name: "Failed file name #3"},
   ]
     .map((file) => file.name)
     .join(", ");
-  readonly ignoredFiles: string = [
+  protected readonly ignoredFiles: string = [
     {name: "Ignored file name #1"},
     {name: "Ignored file name #2"},
     {name: "Ignored file name #3"},

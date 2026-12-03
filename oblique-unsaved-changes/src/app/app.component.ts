@@ -7,7 +7,7 @@ import type { ObINavigationLink } from "@oblique/oblique";
   templateUrl: "./app.component.html",
 })
 export class AppComponent {
-  topNavigation: ObINavigationLink[] = [
+  protected topNavigation: ObINavigationLink[] = [
     { url: "unsaved-changes", label: "Unsaved changes" },
     { url: "other-page", label: "Other page" },
   ] as const;

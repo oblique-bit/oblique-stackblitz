@@ -7,7 +7,7 @@ import { ObNavTreeItemModel } from "@oblique/oblique";
   templateUrl: "./home.component.html",
 })
 export class HomeComponent implements OnInit {
-  public items: ObNavTreeItemModel[] = [];
+  protected items: ObNavTreeItemModel[] = [];
   private readonly tree = {
     label: "Navigation Tree",
     items: [
