@@ -8,5 +8,5 @@ import { TranslateService } from "@ngx-translate/core";
   styleUrl: "./translations.component.scss",
 })
 export class TranslationsComponent {
-  currentLang = inject(TranslateService).getCurrentLang();
+  protected currentLang = inject(TranslateService).getCurrentLang();
 }

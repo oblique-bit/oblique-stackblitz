@@ -8,7 +8,7 @@ import { DateAdapter } from '@angular/material/core';
   templateUrl: './app.component.html',
 })
 export class AppComponent {
-  topNavigation: ObINavigationLink[] = [
+  protected topNavigation: ObINavigationLink[] = [
     { url: 'datepicker-sample', label: 'Datepicker' },
   ] as const;
   constructor(

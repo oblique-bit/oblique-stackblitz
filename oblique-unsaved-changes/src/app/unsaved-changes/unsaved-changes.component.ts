@@ -7,7 +7,7 @@ import { UntypedFormBuilder, type UntypedFormGroup } from "@angular/forms";
   templateUrl: "./unsaved-changes.component.html",
 })
 export class UnsavedChangesComponent {
-  form: UntypedFormGroup;
+  protected form: UntypedFormGroup;
 
   private readonly formBuilder = inject(UntypedFormBuilder);
 
@@ -15,7 +15,7 @@ export class UnsavedChangesComponent {
     this.form = this.formBuilder.group({ field1: null, field2: null });
   }
 
-  save(form: UntypedFormGroup): void {
+  protected save(form: UntypedFormGroup): void {
     form.reset();
   }
 }

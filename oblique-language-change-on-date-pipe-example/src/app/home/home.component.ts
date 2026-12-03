@@ -12,7 +12,7 @@ import { TranslateService } from "@ngx-translate/core";
   templateUrl: "./home.component.html",
 })
 export class HomeComponent {
-  now = Date.now();
+  protected now = Date.now();
   private readonly changeDetector = inject(ChangeDetectorRef);
 
   // Temporary solution until ObDatePipe supports zoneless
